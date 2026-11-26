@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ngali — Tout gérer. Tout optimiser.</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#08051a">
+<meta name="mobile-web-app-capable" content="yes">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+  <!-- =========================
+       SIDEBAR
+  ========================== -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div class="logo-mark">N</div>
+
+      <div>
+        <div class="logo-name">Ngali</div>
+        <div class="logo-subtitle">
+          Tout gérer. Tout optimiser.
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+
+      <button class="nav-item active" data-page="dashboard">
+        <span>⌂</span>
+        <span>Accueil</span>
+      </button>
+
+      <button class="nav-item" data-page="ai">
+        <span>✦</span>
+        <span>Ngali AI</span>
+      </button>
+
+      <button class="nav-item" data-page="projects">
+        <span>✓</span>
+        <span>Projets</span>
+      </button>
+
+      <button class="nav-item" data-page="domains">
+        <span>▦</span>
+        <span>Domaines</span>
+      </button>
+
+      <button class="nav-item" data-page="settings">
+        <span>⚙</span>
+        <span>Paramètres</span>
+      </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="ai-mini-card">
+        <div class="ai-mini-icon">✦</div>
+
+        <div>
+          <strong>Ngali AI</strong>
+          <p>Votre assistant est en ligne</p>
+        </div>
+
+        <div class="online"></div>
+      </div>
+
+      <button class="profile-button" onclick="openProfile()">
+
+        <div class="avatar">A</div>
+
+        <div class="profile-text">
+          <strong>Alex Ngali</strong>
+          <span>Premium</span>
+        </div>
+
+        <span>›</span>
+
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <!-- =========================
+       MAIN
+  ========================== -->
+
+  <main class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+      <button class="mobile-menu" onclick="toggleSidebar()">
+        ☰
+      </button>
+
+      <div class="page-title">
+        <span id="currentPageTitle">Accueil</span>
+      </div>
+
+      <div class="top-actions">
+
+        <button class="icon-button" onclick="showNotifications()">
+          🔔
+          <span class="notification-number">3</span>
+        </button>
+
+        <button class="user-button" onclick="openProfile()">
+          <div class="avatar small">A</div>
+          <span>Alex</span>
+          <span>⌄</span>
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- =========================
+         DASHBOARD
+    ========================== -->
+
+    <section id="dashboard" class="page active-page">
+
+      <div class="welcome">
+
+        <div>
+          <p class="eyebrow">CENTRE DE CONTRÔLE</p>
+
+          <h1>
+            Bonjour, Alex
+            <span>👋</span>
+          </h1>
+
+          <p>
+            Ton centre de contrôle est prêt à agir.
+          </p>
+        </div>
+
+        <button class="primary-button" onclick="openAI()">
+          ✦ Parler à Ngali AI
+        </button>
+
+      </div>
+
+
+      <!-- AI CARD -->
+
+      <div class="ai-hero">
+
+        <div class="ai-orb">
+          <div class="robot">◉</div>
+        </div>
+
+        <div class="ai-content">
+
+          <div class="ai-title">
+            <span class="status-dot"></span>
+            Ngali AI
+          </div>
+
+          <h2>
+            Ton assistant intelligent
+          </h2>
+
+          <p class="ai-question">
+            « Que veux-tu accomplir aujourd’hui ? »
+          </p>
+
+          <div class="ai-actions">
+
+            <button onclick="sendAI('Analyse mes projets')">
+              Analyser mes projets
+            </button>
+
+            <button onclick="sendAI('Planifie ma journée')">
+              Planifier ma journée
+            </button>
+
+            <button onclick="openAI()">
+              +
+            </button>
+
+          </div>
+
+        </div>
+
+        <button class="voice-button" onclick="startVoice()">
+          🎙
+        </button>
+
+      </div>
+
+
+      <!-- STATS -->
+
+      <div class="section-header">
+
+        <div>
+          <p class="eyebrow">VUE D'ENSEMBLE</p>
+          <h2>Ton activité</h2>
+        </div>
+
+        <button class="text-button">
+          Voir tout →
+        </button>
+
+      </div>
+
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon purple">▣</div>
+          <span>Projets</span>
+          <strong>12</strong>
+          <small>+2 ce mois</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">✓</div>
+          <span>En bonne voie</span>
+          <strong>7</strong>
+          <small>58% des projets</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">!</div>
+          <span>À surveiller</span>
+          <strong>3</strong>
+          <small>Attention requise</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon red">◷</div>
+          <span>En retard</span>
+          <strong>2</strong>
+          <small>Action recommandée</small>
+        </div>
+
+      </div>
+
+
+      <!-- PROJECTS -->
+
+      <div class="section-header">
+
+        <div>
+          <p class="eyebrow">PROJETS</p>
+          <h2>Mes projets</h2>
+        </div>
+
+        <button
+          class="text-button"
+          onclick="changePage('projects')">
+          Voir tous →
+        </button>
+
+      </div>
+
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+
+          <div class="project-top">
+            <div class="project-icon purple-bg">🚀</div>
+
+            <span class="badge success">
+              En cours
+            </span>
+          </div>
+
+          <h3>Lancement de Ngali AI</h3>
+
+          <p>
+            Développement du système intelligent.
+          </p>
+
+          <div class="progress-row">
+            <span>Progression</span>
+            <strong>85%</strong>
+          </div>
+
+          <div class="progress">
+            <div style="width:85%"></div>
+          </div>
+
+        </div>
+
+
+        <div class="project-card">
+
+          <div class="project-top">
+            <div class="project-icon orange-bg">📊</div>
+
+            <span class="badge warning">
+              À surveiller
+            </span>
+          </div>
+
+          <h3>Développement Mobile</h3>
+
+          <p>
+            Création de l'application mobile Ngali.
+          </p>
+
+          <div class="progress-row">
+            <span>Progression</span>
+            <strong>60%</strong>
+          </div>
+
+          <div class="progress">
+            <div style="width:60%"></div>
+          </div>
+
+        </div>
+
+
+        <div class="project-card">
+
+          <div class="project-top">
+            <div class="project-icon blue-bg">🌍</div>
+
+            <span class="badge danger">
+              En retard
+            </span>
+          </div>
+
+          <h3>Expansion Internationale</h3>
+
+          <p>
+            Préparation du développement international.
+          </p>
+
+          <div class="progress-row">
+            <span>Progression</span>
+            <strong>20%</strong>
+          </div>
+
+          <div class="progress">
+            <div style="width:20%"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- DOMAINS -->
+
+      <div class="section-header">
+
+        <div>
+          <p class="eyebrow">ORGANISATION</p>
+          <h2>Mes domaines</h2>
+        </div>
+
+        <button
+          class="text-button"
+          onclick="changePage('domains')">
+          Gérer →
+        </button>
+
+      </div>
+
+
+      <div class="domains-grid">
+
+        <button class="domain-card">
+          <span>💼</span>
+          <strong>Travail</strong>
+          <small>8 éléments</small>
+        </button>
+
+        <button class="domain-card">
+          <span>🚀</span>
+          <strong>Entreprise</strong>
+          <small>14 éléments</small>
+        </button>
+
+        <button class="domain-card">
+          <span>📁</span>
+          <strong>Projets</strong>
+          <small>12 projets</small>
+        </button>
+
+        <button class="domain-card">
+          <span>💰</span>
+          <strong>Finances</strong>
+          <small>6 éléments</small>
+        </button>
+
+        <button class="domain-card">
+          <span>🎓</span>
+          <strong>Études</strong>
+          <small>4 éléments</small>
+        </button>
+
+        <button class="domain-card">
+          <span>🏠</span>
+          <strong>Personnel</strong>
+          <small>11 éléments</small>
+        </button>
+
+      </div>
+
+
+      <!-- AI RECOMMENDATION -->
+
+      <div class="recommendation">
+
+        <div class="recommendation-icon">
+          ✦
+        </div>
+
+        <div class="recommendation-content">
+
+          <span class="eyebrow">
+            NGALI AI RECOMMANDE
+          </span>
+
+          <h3>
+            Finalise le rapport du projet Alpha
+          </h3>
+
+          <p>
+            Ngali AI détecte que cette tâche pourrait
+            devenir prioritaire avant vendredi.
+          </p>
+
+          <button onclick="openAI()">
+            Voir l'analyse →
+          </button>
+
+        </div>
+
+        <div class="recommendation-graphic">
+          ↗
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         NGALI AI
+    ========================== -->
+
+    <section id="ai" class="page">
+
+      <div class="page-heading">
+
+        <div>
+          <p class="eyebrow">INTELLIGENCE</p>
+
+          <h1>
+            Ngali AI
+          </h1>
+
+          <p>
+            Ton assistant personnel intelligent.
+          </p>
+        </div>
+
+        <div class="ai-online">
+          ● En ligne
+        </div>
+
+      </div>
+
+
+      <div class="ai-chat">
+
+        <div class="ai-chat-header">
+
+          <div class="ai-avatar">
+            ✦
+          </div>
+
+          <div>
+            <strong>Ngali AI</strong>
+            <span>Assistant intelligent</span>
+          </div>
+
+        </div>
+
+
+        <div id="chatMessages" class="chat-messages">
+
+          <div class="message ai-message">
+
+            <div class="message-avatar">
+              N
+            </div>
+
+            <div class="message-bubble">
+
+              Bonjour Alex 👋
+
+              <br><br>
+
+              Je suis Ngali AI. Je peux t'aider à
+              organiser tes projets, tes domaines,
+              tes tâches et tes priorités.
+
+              <br><br>
+
+              Que souhaites-tu faire ?
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="quick-prompts">
+
+          <button onclick="sendAI('Analyse tous mes projets')">
+            📊 Analyser mes projets
+          </button>
+
+          <button onclick="sendAI('Organise ma journée')">
+            📅 Organiser ma journée
+          </button>
+
+          <button onclick="sendAI('Quelles sont mes priorités ?')">
+            🎯 Mes priorités
+          </button>
+
+        </div>
+
+
+        <div class="chat-input">
+
+          <input
+            id="aiInput"
+            type="text"
+            placeholder="Écris quelque chose à Ngali AI..."
+            onkeydown="handleEnter(event)"
+          >
+
+          <button onclick="sendMessage()">
+            ➤
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         PROJECTS
+    ========================== -->
+
+    <section id="projects" class="page">
+
+      <div class="page-heading">
+
+        <div>
+          <p class="eyebrow">GESTION</p>
+
+          <h1>
+            Mes projets
+          </h1>
+
+          <p>
+            Contrôle et organise tous tes projets.
+          </p>
+        </div>
+
+        <button class="primary-button">
+          + Nouveau projet
+        </button>
+
+      </div>
+
+
+      <div class="project-list">
+
+        <div class="large-project">
+
+          <div class="large-project-icon">
+            🚀
+          </div>
+
+          <div class="large-project-content">
+
+            <div class="large-project-title">
+
+              <div>
+                <h3>Lancement de Ngali AI</h3>
+
+                <p>
+                  Produit · Intelligence artificielle
+                </p>
+              </div>
+
+              <span class="badge success">
+                En cours
+              </span>
+
+            </div>
+
+            <div class="progress-row">
+              <span>85% terminé</span>
+              <strong>85%</strong>
+            </div>
+
+            <div class="progress">
+              <div style="width:85%"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="large-project">
+
+          <div class="large-project-icon orange-bg">
+            📱
+          </div>
+
+          <div class="large-project-content">
+
+            <div class="large-project-title">
+
+              <div>
+                <h3>Application Mobile</h3>
+
+                <p>
+                  Développement · Produit
+                </p>
+              </div>
+
+              <span class="badge warning">
+                À surveiller
+              </span>
+
+            </div>
+
+            <div class="progress-row">
+              <span>60% terminé</span>
+              <strong>60%</strong>
+            </div>
+
+            <div class="progress">
+              <div style="width:60%"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="large-project">
+
+          <div class="large-project-icon blue-bg">
+            🌍
+          </div>
+
+          <div class="large-project-content">
+
+            <div class="large-project-title">
+
+              <div>
+                <h3>Expansion Internationale</h3>
+
+                <p>
+                  Stratégie · Développement
+                </p>
+              </div>
+
+              <span class="badge danger">
+                En retard
+              </span>
+
+            </div>
+
+            <div class="progress-row">
+              <span>20% terminé</span>
+              <strong>20%</strong>
+            </div>
+
+            <div class="progress">
+              <div style="width:20%"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         DOMAINS
+    ========================== -->
+
+    <section id="domains" class="page">
+
+      <div class="page-heading">
+
+        <div>
+          <p class="eyebrow">ORGANISATION</p>
+
+          <h1>
+            Mes domaines
+          </h1>
+
+          <p>
+            Organise tous les aspects de ta vie.
+          </p>
+        </div>
+
+        <button class="primary-button">
+          + Nouveau domaine
+        </button>
+
+      </div>
+
+
+      <div class="domains-large">
+
+        <div class="domain-large-card">
+          <span>💼</span>
+          <h3>Travail</h3>
+          <p>8 tâches · 3 projets</p>
+          <button>Ouvrir →</button>
+        </div>
+
+        <div class="domain-large-card">
+          <span>🚀</span>
+          <h3>Entreprise</h3>
+          <p>14 tâches · 5 projets</p>
+          <button>Ouvrir →</button>
+        </div>
+
+        <div class="domain-large-card">
+          <span>📁</span>
+          <h3>Projets</h3>
+          <p>12 projets actifs</p>
+          <button>Ouvrir →</button>
+        </div>
+
+        <div class="domain-large-card">
+          <span>💰</span>
+          <h3>Finances</h3>
+          <p>6 éléments suivis</p>
+          <button>Ouvrir →</button>
+        </div>
+
+        <div class="domain-large-card">
+          <span>🎓</span>
+          <h3>Études</h3>
+          <p>4 objectifs</p>
+          <button>Ouvrir →</button>
+        </div>
+
+        <div class="domain-large-card">
+          <span>🏠</span>
+          <h3>Personnel</h3>
+          <p>11 éléments</p>
+          <button>Ouvrir →</button>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         SETTINGS
+    ========================== -->
+
+    <section id="settings" class="page">
+
+      <div class="settings-profile">
+
+        <div class="avatar profile-avatar">
+          A
+        </div>
+
+        <div>
+          <h2>Alex Ngali</h2>
+          <p>Utilisateur Premium</p>
+          <span class="verified">
+            ✓ Compte vérifié
+          </span>
+        </div>
+
+        <button class="secondary-button">
+          Modifier mon profil
+        </button>
+
+      </div>
+
+
+      <div class="settings-title">
+
+        <div>
+          <p class="eyebrow">CONFIGURATION</p>
+
+          <h1>
+            Paramètres
+          </h1>
+
+          <p>
+            Personnalise Ngali selon tes besoins.
+          </p>
+        </div>
+
+        <div class="up-to-date">
+          ● Tout est à jour
+        </div>
+
+      </div>
+
+
+      <div class="settings-search">
+
+        <span>⌕</span>
+
+        <input
+          id="settingsSearch"
+          type="text"
+          placeholder="Rechercher dans les paramètres..."
+          onkeyup="searchSettings()"
+        >
+
+      </div>
+
+
+      <!-- ACCOUNT -->
+
+      <div class="settings-section">
+
+        <div class="settings-section-title">
+          <h2>🔐 Compte & Sécurité</h2>
+          <a>Tout gérer →</a>
+        </div>
+
+        <div class="settings-grid">
+
+          <div class="setting-card">
+            <span>👤</span>
+            <strong>Mon compte</strong>
+            <small>Infos et profil</small>
+          </div>
+
+          <div class="setting-card">
+            <span>🔒</span>
+            <strong>Sécurité & confidentialité</strong>
+            <small>Protection avancée</small>
+          </div>
+
+          <div class="setting-card">
+            <span>💻</span>
+            <strong>Mes appareils</strong>
+            <small>Sessions actives</small>
+          </div>
+
+          <div class="setting-card">
+            <span>☁️</span>
+            <strong>Sauvegarde</strong>
+            <small>Mes données</small>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- AI -->
+
+      <div class="settings-section">
+
+        <div class="settings-section-title">
+          <h2>🤖 IA & Expérience</h2>
+          <a>Tout gérer →</a>
+        </div>
+
+        <div class="settings-grid">
+
+          <div class="setting-card">
+            <span>🧠</span>
+            <strong>Ngali AI</strong>
+            <small>Personnalisation et mémoire</small>
+          </div>
+
+          <div class="setting-card">
+            <span>🎨</span>
+            <strong>Apparence</strong>
+            <small>Thème, langue, interface</small>
+          </div>
+
+          <div class="setting-card">
+            <span>🔔</span>
+            <strong>Notifications</strong>
+            <small>Alertes et rappels</small>
+          </div>
+
+          <div class="setting-card">
+            <span>✨</span>
+            <strong>Recommandations</strong>
+            <small>Suggestions intelligentes</small>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- GLOBAL -->
+
+      <div class="settings-section">
+
+        <div class="settings-section-title">
+          <h2>🧩 Gestion globale</h2>
+          <a>Tout gérer →</a>
+        </div>
+
+        <div class="settings-grid">
+
+          <div class="setting-card">
+            <span>▦</span>
+            <strong>Mes domaines</strong>
+            <small>Créer et organiser</small>
+          </div>
+
+          <div class="setting-card">
+            <span>🚀</span>
+            <strong>Projets</strong>
+            <small>Préférences avancées</small>
+          </div>
+
+          <div class="setting-card">
+            <span>⚡</span>
+            <strong>Automatisations</strong>
+            <small>Règles et actions</small>
+          </div>
+
+          <div class="setting-card">
+            <span>🧩</span>
+            <strong>Connexions</strong>
+            <small>Apps et services</small>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- TEAM -->
+
+      <div class="settings-section">
+
+        <div class="settings-section-title">
+          <h2>👥 Équipe & Données</h2>
+          <a>Tout gérer →</a>
+        </div>
+
+        <div class="settings-grid">
+
+          <div class="setting-card">
+            <span>👥</span>
+            <strong>Équipe & accès</strong>
+            <small>Membres et rôles</small>
+          </div>
+
+          <div class="setting-card">
+            <span>💾</span>
+            <strong>Données & stockage</strong>
+            <small>Gestion et espace</small>
+          </div>
+
+          <div class="setting-card">
+            <span>📊</span>
+            <strong>Analyses & rapports</strong>
+            <small>Statistiques avancées</small>
+          </div>
+
+          <div class="setting-card">
+            <span>📄</span>
+            <strong>Exportation</strong>
+            <small>Exporter tes données</small>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- SUBSCRIPTION -->
+
+      <div class="settings-section">
+
+        <div class="settings-section-title">
+          <h2>👑 Abonnement & Assistance</h2>
+          <a>Tout gérer →</a>
+        </div>
+
+        <div class="settings-grid">
+
+          <div class="setting-card">
+            <span>💎</span>
+            <strong>Abonnement</strong>
+            <small>Gérer ton plan</small>
+          </div>
+
+          <div class="setting-card">
+            <span>💳</span>
+            <strong>Facturation</strong>
+            <small>Historique et reçus</small>
+          </div>
+
+          <div class="setting-card">
+            <span>🎧</span>
+            <strong>Aide & assistance</strong>
+            <small>Centre d'aide</small>
+          </div>
+
+          <div class="setting-card">
+            <span>ⓘ</span>
+            <strong>À propos de Ngali</strong>
+            <small>Version et mentions</small>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- AI HELP -->
+
+      <div class="settings-ai-help">
+
+        <div>
+          <span class="big-sparkle">✦</span>
+        </div>
+
+        <div>
+          <h3>
+            Besoin d'aide ?
+          </h3>
+
+          <p>
+            Ngali AI est disponible pour te guider
+            dans les paramètres.
+          </p>
+        </div>
+
+        <button onclick="openAI()">
+          Discuter avec Ngali AI →
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- =========================
+     AI MODAL
+========================== -->
+
+<div id="aiModal" class="modal">
+
+  <div class="modal-content">
+
+    <button class="close-button" onclick="closeModal('aiModal')">
+      ×
+    </button>
+
+    <div class="modal-ai-icon">
+      ✦
+    </div>
+
+    <h2>
+      Parler à Ngali AI
+    </h2>
+
+    <p>
+      Demande-moi d'analyser, organiser ou
+      optimiser ton activité.
+    </p>
+
+    <div class="modal-input">
+
+      <input
+        id="modalAIInput"
+        type="text"
+        placeholder="Ex : analyse mes projets..."
+      >
+
+      <button onclick="sendModalAI()">
+        Envoyer
+      </button>
+
+    </div>
+
+    <div id="aiResponse" class="ai-response"></div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     PROFILE MODAL
+========================== -->
+
+<div id="profileModal" class="modal">
+
+  <div class="modal-content profile-modal">
+
+    <button class="close-button" onclick="closeModal('profileModal')">
+      ×
+    </button>
+
+    <div class="avatar profile-avatar">
+      A
+    </div>
+
+    <h2>Alex Ngali</h2>
+
+    <p>
+      Utilisateur Premium
+    </p>
+
+    <div class="profile-info">
+
+      <div>
+        <span>Email</span>
+        <strong>alex@ngali.com</strong>
+      </div>
+
+      <div>
+        <span>Statut</span>
+        <strong class="green-text">● Actif</strong>
+      </div>
+
+    </div>
+
+    <button
+      class="primary-button full"
+      onclick="changePage('settings'); closeModal('profileModal')">
+      Gérer mon compte
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast">
+  <span>✓</span>
+  <span id="toastText">
+    Action effectuée
+  </span>
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("Erreur PWA :", error));
+  });
+}
+</script>
+</body>
+</html>

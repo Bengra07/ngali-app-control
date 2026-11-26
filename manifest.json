@@ -1,0 +1,13 @@
+
+{
+  "name": "NGALI APP CONTROL",
+  "short_name": "NGALI",
+  "description": "Tout gérer. Tout optimiser.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08051a",
+  "theme_color": "#08051a"
+}
