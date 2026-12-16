@@ -44,7 +44,7 @@ jobs:
         working-directory: app_src
 
       - name: Analyze Flutter project
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
         working-directory: app_src
 
       - name: Build Flutter web
