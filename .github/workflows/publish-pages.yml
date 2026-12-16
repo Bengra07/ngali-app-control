@@ -1,0 +1,69 @@
+name: Publish NGALI APP CONTROL
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract Flutter source
+        run: unzip -q ngali_app_control_source.zip -d app_src
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+        working-directory: app_src
+
+      - name: Analyze Flutter project
+        run: flutter analyze
+        working-directory: app_src
+
+      - name: Build Flutter web
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        working-directory: app_src
+        run: |
+          if [ -z "$PAGES_BASE_PATH" ] || [ "$PAGES_BASE_PATH" = "/" ]; then
+            BASE_HREF="/"
+          else
+            BASE_HREF="${PAGES_BASE_PATH%/}/"
+          fi
+          flutter build web --release --base-href "$BASE_HREF"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: app_src/build/web
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v5
